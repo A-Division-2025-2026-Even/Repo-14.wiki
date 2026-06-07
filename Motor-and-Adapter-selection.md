@@ -1,16 +1,275 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Motor Selection and Torque Calculations</h1><h2>Objective</h2><p>To determine the torque requirements of the rack-and-pinion mechanism and conveyor system used in the metal/non-metal sorting and counting machine and verify the suitability of the selected motors.</p><hr><h1>1. Rack and Pinion Torque Calculation</h1><h2>Given Data</h2><h3>Load</h3><ul><li><p>Main object mass = 250 g</p></li><li><p>Payload inside hollow box = 30 g</p></li></ul><h3>Hollow Foam Board Box</h3><p>Outer dimensions:</p><p>$$<br>4cm \times 4cm \times 4cm<br>$$</p><p>Thickness:</p><p>$$<br>5mm = 0.5cm<br>$$</p><p>Inner dimensions:</p><p>$$<br>3cm \times 3cm \times 3cm<br>$$</p><h3>Volume of Foam Material</h3><p>$$<br>V = (4 \cdot 4 \cdot 4) - (3 \cdot 3 \cdot 3)<br>$$</p><p>$$<br>V = 64 - 27<br>$$</p><p>$$<br>V = 37cm^3<br>$$</p><p>Assuming foam board density:</p><p>$$<br>\rho = 0.12g/cm^3<br>$$</p><p>Box Mass:</p><p>$$<br>m = 0.12 \cdot 37<br>$$</p><p>$$<br>m = 4.44g<br>$$</p><h3>Total Moving Mass</h3><p>$$<br>m = 250 + 30 + 4.44<br>$$</p><p>$$<br>m = 284.44g<br>$$</p><p>$$<br>m = 0.28444kg<br>$$</p><h3>Pinion Dimensions</h3><ul><li><p>Material: Nylon</p></li><li><p>Number of Teeth: 25</p></li><li><p>Diameter: 40 mm</p></li></ul><p>Radius:</p><p>$$<br>r = \frac{40}{2}<br>$$</p><p>$$<br>r = 20mm = 0.02m<br>$$</p><h3>Gravitational Acceleration</h3><p>$$<br>g = 9.81m/s^2<br>$$</p><hr><h2>Step 1: Calculate Load Force</h2><p>$$<br>F = mg<br>$$</p><p>$$<br>F = 0.28444 \cdot 9.81<br>$$</p><p>$$<br>F = 2.79N<br>$$</p><hr><h2>Step 2: Calculate Required Torque</h2><p>$$<br>T = Fr<br>$$</p><p>$$<br>T = 2.79 \cdot 0.02<br>$$</p><p>$$<br>T = 0.0558N-m<br>$$</p><hr><h2>Step 3: Convert Torque to kg-cm</h2><p>$$<br>1N-m = 10.1972kg-cm<br>$$</p><p>$$<br>T = 0.0558 \cdot 10.1972<br>$$</p><p>$$<br>T = 0.57kg-cm<br>$$</p><hr><h2>Step 4: Apply Safety Factor</h2><p>Safety Factor:</p><p>$$<br>SF = 3<br>$$</p><p>$$<br>T = 0.57 \cdot 3<br>$$</p><p>$$<br>T = 1.71kg-cm<br>$$</p><h3>Final Design Torque</h3><p><strong>1.71 kg-cm</strong></p><hr><h1>NEMA 17 Motor Selection</h1><p>Selected Motor:</p><p><strong>NEMA 17 Stepper Motor</strong></p><p>Holding Torque:</p><p><strong>4.2 kg-cm</strong></p><hr><h2>Torque Verification</h2><p>$$<br>Factor;of;Safety = \frac{4.2}{1.71}<br>$$</p><p>$$<br>Factor;of;Safety = 2.46<br>$$</p><hr><h2>Reason for Selecting the NEMA 17 Stepper Motor</h2><p>A NEMA 17 stepper motor with a holding torque of <strong>4.2 kg-cm</strong> was selected because it provides both sufficient torque and precise motion control.</p><h3>Precise Stopping Control</h3><p>The sorting machine requires the rack to stop at specific positions for loading and unloading the object. A stepper motor moves in fixed angular steps, allowing the rack to stop accurately at predetermined locations without overshooting.</p><h3>Precise Speed Control</h3><p>The speed of the stepper motor can be controlled by adjusting the pulse frequency from the DRV8825 driver. This enables smooth and controlled movement of the rack, preventing sudden jerks that could affect the sorting process.</p><h3>Adequate Torque</h3><p>Required Design Torque:</p><p><strong>1.71 kg-cm</strong></p><p>Available Motor Torque:</p><p><strong>4.2 kg-cm</strong></p><p>The available torque is significantly greater than the required torque, ensuring reliable operation.</p><h3>Repeatable Positioning</h3><p>Each motor step corresponds to a fixed angular displacement. As a result, the rack returns to the same position during every cycle, improving sorting accuracy.</p><h3>DRV8825 Compatibility</h3><p>The motor is fully compatible with the DRV8825 driver. Microstepping support provides:</p><ul><li><p>Improved positioning accuracy</p></li><li><p>Smoother motion</p></li><li><p>Reduced vibration</p></li><li><p>Reduced mechanical stress</p></li></ul><h3>Conclusion</h3><p>The NEMA 17 stepper motor was selected because it offers:</p><ul><li><p>Precise stopping capability</p></li><li><p>Accurate speed control</p></li><li><p>Sufficient torque</p></li><li><p>High repeatability</p></li><li><p>Smooth operation with the DRV8825 driver</p></li></ul><hr><h1>2. Conveyor Belt Torque Calculation</h1><h2>Given Data</h2><h3>Conveyor Rollers</h3><p>Number of Rollers:</p><p>$$<br>n = 2<br>$$</p><p>Length of each roller:</p><p>$$<br>L = 5.5cm = 0.055m<br>$$</p><p>Diameter:</p><p>$$<br>D = 20mm = 0.02m<br>$$</p><p>Radius:</p><p>$$<br>r = 10mm = 0.01m<br>$$</p><p>Material:</p><ul><li><p>Nylon</p></li></ul><p>Density:</p><p>$$<br>\rho = 1150kg/m^3<br>$$</p><h3>Load Carried by Conveyor</h3><p>$$<br>m = 30g = 0.03kg<br>$$</p><hr><h2>Step 1: Calculate Mass of One Roller</h2><p>$$<br>V = \pi r^2L<br>$$</p><p>$$<br>V = \pi(0.01)^2(0.055)<br>$$</p><p>$$<br>V = 1.728 \times 10^{-5}m^3<br>$$</p><p>$$<br>m = \rho V<br>$$</p><p>$$<br>m = 1150(1.728 \times 10^{-5})<br>$$</p><p>$$<br>m = 0.020kg<br>$$</p><hr><h2>Step 2: Calculate Total Roller Mass</h2><p>$$<br>m = 2(0.020)<br>$$</p><p>$$<br>m = 0.040kg<br>$$</p><hr><h2>Step 3: Calculate Total Moving Mass</h2><p>$$<br>m = 0.040 + 0.030<br>$$</p><p>$$<br>m = 0.070kg<br>$$</p><hr><h2>Step 4: Calculate Force</h2><p>$$<br>F = mg<br>$$</p><p>$$<br>F = 0.070(9.81)<br>$$</p><p>$$<br>F = 0.687N<br>$$</p><hr><h2>Step 5: Calculate Torque</h2><p>$$<br>T = Fr<br>$$</p><p>$$<br>T = 0.687(0.01)<br>$$</p><p>$$<br>T = 0.00687N-m<br>$$</p><hr><h2>Step 6: Convert to kg-cm</h2><p>$$<br>T = 0.00687(10.1972)<br>$$</p><p>$$<br>T = 0.07kg-cm<br>$$</p><hr><h2>Step 7: Apply Safety Factor</h2><p>$$<br>T = 0.07(3)<br>$$</p><p>$$<br>T = 0.21kg-cm<br>$$</p><h3>Final Design Torque</h3><p><strong>0.21 kg-cm</strong></p><hr><h2>Conclusion for Conveyor</h2><p>The conveyor system requires approximately <strong>0.21 kg-cm</strong> of design torque. Any motor capable of supplying torque greater than this value can reliably drive the conveyor system.</p><hr><h1>3. Feeder Motor Selection</h1><p>The feeder mechanism is responsible for supplying objects onto the conveyor belt at a controlled rate.</p><p>Unlike the rack-and-pinion mechanism, the feeder does not require:</p><ul><li><p>Precise positioning</p></li><li><p>Exact stopping locations</p></li><li><p>High torque output</p></li></ul><p>Therefore, a stepper motor is unnecessary for this application.</p><h2>Reason for Selecting a DC Motor</h2><p>A standard low-RPM DC geared motor was selected because:</p><ul><li><p>Continuous rotation is required</p></li><li><p>Precise positioning is not necessary</p></li><li><p>Lower cost compared to stepper motors</p></li><li><p>Simpler control circuitry</p></li><li><p>Lower power consumption</p></li><li><p>Adequate torque for feeding lightweight objects</p></li></ul><h2>Recommended Motor Specifications</h2><ul><li><p>Type: DC Geared Motor</p></li><li><p>Voltage: 6V to 12V</p></li><li><p>Speed: 30 RPM to 100 RPM</p></li><li><p>Torque: Greater than 0.5 kg-cm</p></li></ul><h2>Conclusion</h2><p>The feeder mechanism only performs continuous low-speed rotation to guide objects toward the conveyor. Therefore, any low-RPM DC geared motor with sufficient torque can be used, making it a simple and cost-effective solution.</p><hr><h1>Final Summary</h1>
-Component | Required Design Torque
--- | --
-Rack and Pinion | 1.71 kg-cm
-Conveyor Belt | 0.21 kg-cm
-Feeder | Any Low-RPM DC Geared Motor (>0.5 kg-cm)
+# 1. Rack and Pinion Torque Calculation
 
-<h2>Overall Conclusion</h2><p>The rack-and-pinion mechanism requires a design torque of <strong>1.71 kg-cm</strong> and is driven by a <strong>NEMA 17 stepper motor with 4.2 kg-cm holding torque</strong>, providing a factor of safety of approximately <strong>2.5</strong>.</p><p>The stepper motor was selected due to its ability to provide precise speed control, repeatable positioning, and accurate stopping. The conveyor and feeder systems have significantly lower torque requirements and can be driven effectively using simple geared DC motors.</p></body></html><!--EndFragment-->
-</body>
-</html>
+## Objective
 
+To determine the torque required for the rack-and-pinion mechanism and verify the suitability of the selected NEMA 17 stepper motor.
+
+---
+
+## Given Data
+
+### Load
+
+- Main object mass = 250 g
+- Payload inside hollow box = 30 g
+
+### Hollow Foam Board Box
+
+Outer dimensions:
+
+$$
+4cm \times 4cm \times 4cm
+$$
+
+Thickness:
+
+$$
+5mm = 0.5cm
+$$
+
+Inner dimensions:
+
+$$
+3cm \times 3cm \times 3cm
+$$
+
+### Volume of Foam Material
+
+$$
+V = (4 \times 4 \times 4) - (3 \times 3 \times 3)
+$$
+
+$$
+V = 64 - 27
+$$
+
+$$
+V = 37cm^3
+$$
+
+Foam board density:
+
+$$
+\rho = 1g/cm^3
+$$
+
+Box Mass:
+
+$$
+m = \rho V
+$$
+
+$$
+m = 1 \times 37
+$$
+
+$$
+m = 37g
+$$
+
+---
+
+## Total Moving Mass
+
+$$
+m = 250 + 30 + 37
+$$
+
+$$
+m = 317g
+$$
+
+$$
+m = 0.317kg
+$$
+
+---
+
+## Pinion Dimensions
+
+- Material: Nylon
+- Number of Teeth: 25
+- Diameter: 40 mm
+
+Radius:
+
+$$
+r = \frac{40}{2}
+$$
+
+$$
+r = 20mm = 0.02m
+$$
+
+---
+
+## Gravitational Acceleration
+
+$$
+g = 9.81m/s^2
+$$
+
+---
+
+## Step 1: Calculate Load Force
+
+$$
+F = mg
+$$
+
+$$
+F = 0.317 \times 9.81
+$$
+
+$$
+F = 3.11N
+$$
+
+---
+
+## Step 2: Calculate Required Torque
+
+$$
+T = Fr
+$$
+
+$$
+T = 3.11 \times 0.02
+$$
+
+$$
+T = 0.0622N-m
+$$
+
+---
+
+## Step 3: Convert Torque to kg-cm
+
+$$
+1N-m = 10.1972kg-cm
+$$
+
+$$
+T = 0.0622 \times 10.1972
+$$
+
+$$
+T = 0.634kg-cm
+$$
+
+---
+
+## Step 4: Apply Safety Factor
+
+Safety Factor:
+
+$$
+SF = 3
+$$
+
+$$
+T = 0.634 \times 3
+$$
+
+$$
+T = 1.90kg-cm
+$$
+
+### Final Design Torque
+
+**1.90 kg-cm**
+
+---
+
+# NEMA 17 Motor Selection
+
+Selected Motor:
+
+**NEMA 17 Stepper Motor**
+
+Holding Torque:
+
+**4.2 kg-cm**
+
+---
+
+## Torque Verification
+
+$$
+Factor\;of\;Safety = \frac{4.2}{1.90}
+$$
+
+$$
+Factor\;of\;Safety = 2.21
+$$
+
+---
+
+## Reason for Selecting the NEMA 17 Stepper Motor
+
+A NEMA 17 stepper motor with a holding torque of **4.2 kg-cm** was selected because it provides both sufficient torque and precise motion control.
+
+### Precise Stopping Control
+
+The sorting machine requires the rack to stop at specific positions for loading and unloading the object. A stepper motor moves in fixed angular steps, allowing the rack to stop accurately at predetermined locations without overshooting.
+
+### Precise Speed Control
+
+The speed of the stepper motor can be controlled by adjusting the pulse frequency from the DRV8825 driver. This enables smooth and controlled movement of the rack, preventing sudden jerks that could affect the sorting process.
+
+### Adequate Torque
+
+Required Design Torque:
+
+**1.90 kg-cm**
+
+Available Motor Torque:
+
+**4.2 kg-cm**
+
+The available torque is more than twice the required torque, ensuring reliable operation.
+
+### Repeatable Positioning
+
+Each motor step corresponds to a fixed angular displacement. As a result, the rack returns to the same position during every cycle, improving sorting accuracy.
+
+### DRV8825 Compatibility
+
+The motor is fully compatible with the DRV8825 driver. Microstepping support provides:
+
+- Improved positioning accuracy
+- Smoother motion
+- Reduced vibration
+- Reduced mechanical stress
+
+### Current Limiting
+
+The DRV8825 driver current limit was adjusted to:
+
+$$
+I = 0.5A
+$$
+
+This reduces:
+
+- Excessive torque
+- Motor heating
+- Power consumption
+
+while still providing sufficient torque for the required load.
+
+### Conclusion
+
+The NEMA 17 stepper motor was selected because it offers:
+
+- Precise stopping capability
+- Accurate speed control
+- Sufficient torque
+- High repeatability
+- Smooth operation with the DRV8825 driver
+- Reduced power consumption through current limiting
+
+The motor provides a factor of safety of approximately **2.21**, making it suitable for the rack-and-pinion sorting mechanism.
 
 <html>
 <body>
